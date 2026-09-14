@@ -4,6 +4,10 @@ A multi-tool widget for the [Omarchy](https://omarchy.org) bar: unit converters 
 
 [![Built for Omarchy: Plugin](https://raw.githubusercontent.com/tcballard/omarchy-badges/75975e5b5bf75e7ede3764bcd2950046f7abfe2c/badges/v1/omarchy-plugin.svg)](https://github.com/tcballard/omarchy-badges)
 
+## Preview
+
+![ConvCalc preview](preview.png)
+
 ## Features
 
 **Converters** — 10 categories with live two-way conversion:
