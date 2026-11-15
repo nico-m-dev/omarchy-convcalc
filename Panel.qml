@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "units.js" as Units
 import "calculators.js" as Calc
@@ -71,10 +72,10 @@ Panel {
     ? Units.CALCULATORS.map(function(c) { return c.id })
     : Units.categoryOrder()
 
-  readonly property color textColor: Color.popups.text
-  readonly property color dimText: Qt.darker(Color.popups.text, 1.35)
-  readonly property color accentColor: Color.accent
-  readonly property color warnColor: Qt.rgba(0.95, 0.42, 0.42, 1)
+  readonly property color textColor: Commons.Color.popups.text
+  readonly property color dimText: Qt.darker(Commons.Color.popups.text, 1.35)
+  readonly property color accentColor: Commons.Color.accent
+  readonly property color warnColor: root.bar ? root.bar.urgent : Commons.Color.urgent
   readonly property string fontFam: Style.font.family
 
   // ---- Signals ------------------------------------------------------------
@@ -83,13 +84,38 @@ Panel {
 
   // ---- Init + persistence -------------------------------------------------
   property bool _inited: false
+  property bool _initedFromStored: false
+  property bool _persisted: false
 
-  Component.onCompleted: init()
-  onSettingsChanged: init()
+  // The bar first injects an empty settings object, then the widget's real
+  // shell.json entry. Initializing on the empty one would mark this panel as
+  // initialized and silently drop the saved mode/category/units, so only a
+  // non-empty injection may initialize early. open() is the fallback for a
+  // fresh widget with no saved settings.
+  // A later real entry also gets one chance to replace defaults that were
+  // initialized from the empty object, unless this session already persisted
+  // something of its own.
+  onSettingsChanged: {
+    if (!root.hasStoredSettings()) return
+    if (!root._inited || (!root._initedFromStored && !root._persisted)) {
+      root._inited = false
+      root.init()
+    }
+  }
+
+  function hasStoredSettings() {
+    return !!root.settings && Object.keys(root.settings).length > 0
+  }
+
+  function open() {
+    if (!root._inited) init()
+    root.controller.show()
+  }
 
   function init() {
     if (root._inited) return
     root._inited = true
+    root._initedFromStored = root.hasStoredSettings()
     root.mode = setting("mode", "conv")
     root.currentCalc = setting("calc", "alcohol")
     // Calculator dropdown selections keep their persisted value across
@@ -103,12 +129,22 @@ Panel {
     root.elecTimeUnit = setting("elecTimeUnit", "hours")
     root.elecDays = setting("elecDays", "7")
     root.elecCurrency = setting("elecCurrency", "€")
+    // A preset appliance is a dropdown choice, not free text. Restore the
+    // wattage that choice stands for instead of showing "Phone charger" next
+    // to an empty power field after a restart, expressed in the saved unit.
+    var appliance = Units.electricAppliance(root.elecAppliance)
+    if (appliance && appliance.id !== "custom" && appliance.watts > 0) {
+      root.elecPower = root.elecPowerUnit === "kW"
+        ? String(appliance.watts / 1000)
+        : String(appliance.watts)
+    }
     var last = setting("cat", "")
     var start = Units.category(last) ? last : "length"
     root.setCategory(start, true)
   }
 
   function persist(key, value) {
+    root._persisted = true
     var entry = { id: root.moduleName }
     for (var k in root.settings) if (k !== "id") entry[k] = root.settings[k]
     entry[key] = value
@@ -510,7 +546,7 @@ Panel {
     centerOnBar: false
     focusTarget: keyCatcher
     contentWidth: panel.fittedContentWidth(Style.space(380))
-    contentHeight: panel.fittedContentHeight(content.implicitHeight)
+    contentHeight: panel.fittedContentHeight(contentColumn.implicitHeight)
 
     PanelKeyCatcher {
       id: keyCatcher
@@ -521,7 +557,7 @@ Panel {
       onTabRequested: function(direction) { root.switchPanel(direction) }
 
       Column {
-        id: content
+        id: contentColumn
         width: parent.width
         spacing: Style.spacing.panelGap
 

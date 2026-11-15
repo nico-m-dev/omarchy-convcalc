@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "keys.js" as KeyFix
 import "units.js" as Units
@@ -36,10 +37,10 @@ Item {
     || daysDrop.popupOpen
     || currencyDrop.popupOpen
 
-  readonly property color textColor: ctl ? ctl.textColor : Color.popups.text
-  readonly property color dimColor: ctl ? ctl.dimText : Color.popups.text
-  readonly property color accentColor: ctl ? ctl.accentColor : Color.accent
-  readonly property color warnColor: ctl ? ctl.warnColor : Qt.rgba(0.95, 0.42, 0.42, 1)
+  readonly property color textColor: ctl ? ctl.textColor : Commons.Color.popups.text
+  readonly property color dimColor: ctl ? ctl.dimText : Commons.Color.popups.text
+  readonly property color accentColor: ctl ? ctl.accentColor : Commons.Color.accent
+  readonly property color warnColor: ctl ? ctl.warnColor : Commons.Color.urgent
   readonly property string fontFam: ctl ? ctl.fontFam : Style.font.family
 
   readonly property bool alcoholVisible: ctl && ctl.currentCalc === "alcohol"
@@ -142,6 +143,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Current strength (%)"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -172,6 +174,7 @@ Item {
           }
 
           Text {
+            textFormat: Text.PlainText
             id: strengthSuffix
             anchors.verticalCenter: parent.verticalCenter
             width: Style.space(32)
@@ -190,6 +193,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Spirit volume"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -247,6 +251,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Target (%)"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -277,6 +282,7 @@ Item {
           }
 
           Text {
+            textFormat: Text.PlainText
             id: targetSuffix
             anchors.verticalCenter: parent.verticalCenter
             width: Style.space(32)
@@ -300,6 +306,7 @@ Item {
         spacing: Style.spacing.md
 
         Text {
+          textFormat: Text.PlainText
           id: formula
           visible: !ctl || (!ctl.calcWater && !ctl.calcError)
           text: "C1 · V1 = C2 · V2"
@@ -327,6 +334,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           visible: ctl && !!ctl.calcError
           text: ctl ? ctl.calcError : ""
           font.family: view.fontFam
@@ -337,6 +345,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           visible: ctl && !!ctl.calcInfo
           text: ctl ? ctl.calcInfo : ""
           font.family: view.fontFam
@@ -362,6 +371,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Fuel units"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -391,6 +401,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Distance"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -443,6 +454,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: ctl && ctl.fuelUnitSystem === "us"
             ? "Fuel consumption (mpg)"
             : "Fuel consumption (L/100 km)"
@@ -477,6 +489,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: ctl && ctl.fuelUnitSystem === "us"
             ? "Fuel price (per gallon)"
             : "Fuel price (per liter)"
@@ -516,6 +529,7 @@ Item {
         spacing: Style.spacing.md
 
         Text {
+          textFormat: Text.PlainText
           visible: !ctl || (!ctl.fuelUsed && !ctl.fuelError)
           text: ctl && ctl.fuelUnitSystem === "us"
             ? "fuel = distance ÷ mpg"
@@ -544,6 +558,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           visible: ctl && !!ctl.fuelError
           text: ctl ? ctl.fuelError : ""
           font.family: view.fontFam
@@ -569,6 +584,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Appliance"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -599,6 +615,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Power consumption"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -651,6 +668,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Time used per day"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -703,6 +721,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Days used per week"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -731,6 +750,7 @@ Item {
         spacing: Style.spacing.labelGap
 
         Text {
+          textFormat: Text.PlainText
           text: "Electricity price per kWh"
           font.family: view.fontFam
           font.pixelSize: Style.font.caption
@@ -791,6 +811,7 @@ Item {
         spacing: Style.spacing.md
 
         Text {
+          textFormat: Text.PlainText
           visible: !ctl || (!ctl.elecCostDay && !ctl.elecError)
           text: "kWh/day = W × h ÷ 1000"
           font.family: view.fontFam
@@ -817,6 +838,7 @@ Item {
         }
 
         Text {
+          textFormat: Text.PlainText
           visible: ctl && !!ctl.elecError
           text: ctl ? ctl.elecError : ""
           font.family: view.fontFam
@@ -836,6 +858,7 @@ Item {
             width: parent.width
 
             Text {
+              textFormat: Text.PlainText
               width: view.tableLeft
               text: "Time span"
               font.family: view.fontFam
@@ -845,6 +868,7 @@ Item {
             }
 
             Text {
+              textFormat: Text.PlainText
               width: view.tableUse
               text: "Use"
               font.family: view.fontFam
@@ -854,6 +878,7 @@ Item {
             }
 
             Text {
+              textFormat: Text.PlainText
               width: parent.width - view.tableLeft - view.tableUse
               text: "Cost"
               horizontalAlignment: Text.AlignRight
@@ -873,6 +898,7 @@ Item {
               height: Style.space(24)
 
               Text {
+                textFormat: Text.PlainText
                 width: view.tableLeft
                 text: modelData.label
                 font.family: view.fontFam
@@ -882,6 +908,7 @@ Item {
               }
 
               Text {
+                textFormat: Text.PlainText
                 width: view.tableUse
                 text: modelData.use
                 font.family: view.fontFam
@@ -891,6 +918,7 @@ Item {
               }
 
               Text {
+                textFormat: Text.PlainText
                 width: view.width - view.tableLeft - view.tableUse
                 text: modelData.cost
                 horizontalAlignment: Text.AlignRight

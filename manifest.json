@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.nico-m-dev.convcalc",
   "name": "ConvCalc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "nico-m-dev",
   "license": "MIT",
   "description": "Unit converters and everyday calculators: area, length, temperature, volume, weight, fuel cost, electricity cost, and more.",

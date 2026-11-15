@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Simple label/value row used in the calculator result area. The value is
 // right-aligned; long values would clash with the label, so keep labels short.
@@ -9,13 +10,14 @@ Row {
   property string label: ""
   property string value: ""
   property string fontFamily: Style.font.family
-  property color labelColor: Color.popups.text
-  property color valueColor: Color.accent
+  property color labelColor: Commons.Color.popups.text
+  property color valueColor: Commons.Color.accent
 
   width: parent ? parent.width : 0
   spacing: Style.spacing.md
 
   Text {
+    textFormat: Text.PlainText
     id: labelText
     text: row.label
     font.family: row.fontFamily
@@ -30,6 +32,7 @@ Row {
   }
 
   Text {
+    textFormat: Text.PlainText
     id: valueText
     text: row.value
     font.family: row.fontFamily

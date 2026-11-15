@@ -24,6 +24,8 @@ A multi-tool widget for the [Omarchy](https://omarchy.org) bar: unit converters 
 
 *Fully local* — no network calls, no API keys, no external dependencies.
 
+Tested on Omarchy 4.5.0 (Quattro shell, Qt 6.12).
+
 ## Install
 
 Install the plugin either way:
@@ -41,14 +43,34 @@ https://github.com/nico-m-dev/omarchy-convcalc.git
 omarchy plugin add https://github.com/nico-m-dev/omarchy-convcalc.git --enable
 ```
 
+## Update
+
+```sh
+omarchy plugin update io.github.nico-m-dev.convcalc
+```
+
 ## Usage
 
 1. Click the icon in the bar to open the panel.
-2. Use the **Conversions / Calculators** tab at the top to switch mode.
-3. **Converter mode** — pick a category from the left strip, enter a value in either field; the other updates instantly.
-4. **Calculator mode** — select a calculator from the left strip and fill in the fields.
+2. Use the **Converters / Calculators** buttons at the top to switch mode.
+3. **Converter mode** — pick a category from the strip above the fields, enter a value in either field; the other updates instantly.
+4. **Calculator mode** — select a calculator from the same strip and fill in the fields.
 
-Settings (last-used mode, category, chosen units, and dropdown selections) are kept for the current shell session only. They are deliberately not persisted to disk across restarts — these are lightweight calculations that don't warrant long-term storage.
+The panel can also be driven from the shell. These routes go through the bar,
+so on a multi-monitor setup they pick the focused monitor:
+
+```sh
+omarchy-shell shell toggle io.github.nico-m-dev.convcalc '{}'
+omarchy-shell shell summon io.github.nico-m-dev.convcalc '{}'
+omarchy-shell shell hide io.github.nico-m-dev.convcalc
+```
+
+The direct `omarchy-shell io.github.nico-m-dev.convcalc toggle` form also works,
+but reaches whichever bar instance registered its IPC handler first.
+
+The last-used mode, category, chosen units, and dropdown selections are stored
+in this widget's inline entry in `~/.config/omarchy/shell.json` and restored
+after a restart. Free-text calculator inputs are deliberately not saved.
 
 ## Configure
 

@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Io
 import qs.Commons
 import qs.Ui
 
@@ -65,7 +64,11 @@ BarWidget {
     }
   }
 
-  IpcHandler {
+  // ShellIpc, not a bare IpcHandler: it registers with the shell's own IPC
+  // registry, so `omarchy-shell <target> …` answers without starting a qs ipc
+  // client. The bar's summon/toggle route still goes through findPanelWidget,
+  // which picks the focused monitor's copy.
+  ShellIpc {
     target: "io.github.nico-m-dev.convcalc"
 
     function open(): void { root.open() }

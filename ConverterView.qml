@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "units.js" as Units
 import "keys.js" as KeyFix
@@ -72,11 +73,12 @@ Item {
       spacing: Style.spacing.labelGap
 
       Text {
+        textFormat: Text.PlainText
         text: "From"
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         font.bold: true
-        color: ctl ? ctl.dimText : Color.popups.text
+        color: ctl ? ctl.dimText : Commons.Color.popups.text
       }
 
       Row {
@@ -89,8 +91,8 @@ Item {
           height: Style.spacing.controlHeight
           text: ctl ? ctl.fromText : ""
           placeholderText: "0"
-          foreground: ctl ? ctl.textColor : Color.popups.text
-          accent: ctl ? ctl.accentColor : Color.accent
+          foreground: ctl ? ctl.textColor : Commons.Color.popups.text
+          accent: ctl ? ctl.accentColor : Commons.Color.accent
           font.family: Style.font.family
           onTextChanged: {
             var t = fromField.text
@@ -107,8 +109,8 @@ Item {
           value: ctl ? ctl.fromUnit : ""
           showLabel: false
           rowHeight: Style.spacing.controlHeight
-          foreground: ctl ? ctl.textColor : Color.popups.text
-          accent: ctl ? ctl.accentColor : Color.accent
+          foreground: ctl ? ctl.textColor : Commons.Color.popups.text
+          accent: ctl ? ctl.accentColor : Commons.Color.accent
           onChanged: { var v = fromDrop.value; if (ctl) ctl.setFromUnit(v) }
         }
       }
@@ -128,8 +130,8 @@ Item {
           iconText: "⇄"
           bordered: true
           tooltipText: "Swap the units"
-          foreground: ctl ? ctl.textColor : Color.popups.text
-          accent: ctl ? ctl.accentColor : Color.accent
+          foreground: ctl ? ctl.textColor : Commons.Color.popups.text
+          accent: ctl ? ctl.accentColor : Commons.Color.accent
           onClicked: if (ctl) ctl.swapUnits()
         }
 
@@ -138,8 +140,8 @@ Item {
           iconText: "↺"
           bordered: true
           tooltipText: "Reset the value"
-          foreground: ctl ? ctl.textColor : Color.popups.text
-          accent: ctl ? ctl.accentColor : Color.accent
+          foreground: ctl ? ctl.textColor : Commons.Color.popups.text
+          accent: ctl ? ctl.accentColor : Commons.Color.accent
           onClicked: if (ctl) ctl.resetConverter()
         }
       }
@@ -151,11 +153,12 @@ Item {
       spacing: Style.spacing.labelGap
 
       Text {
+        textFormat: Text.PlainText
         text: "To"
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         font.bold: true
-        color: ctl ? ctl.dimText : Color.popups.text
+        color: ctl ? ctl.dimText : Commons.Color.popups.text
       }
 
       Row {
@@ -168,8 +171,8 @@ Item {
           height: Style.spacing.controlHeight
           text: ctl ? ctl.toText : ""
           placeholderText: "0"
-          foreground: ctl ? ctl.textColor : Color.popups.text
-          accent: ctl ? ctl.accentColor : Color.accent
+          foreground: ctl ? ctl.textColor : Commons.Color.popups.text
+          accent: ctl ? ctl.accentColor : Commons.Color.accent
           font.family: Style.font.family
           onTextChanged: {
             var t = toField.text
@@ -186,8 +189,8 @@ Item {
           value: ctl ? ctl.toUnit : ""
           showLabel: false
           rowHeight: Style.spacing.controlHeight
-          foreground: ctl ? ctl.textColor : Color.popups.text
-          accent: ctl ? ctl.accentColor : Color.accent
+          foreground: ctl ? ctl.textColor : Commons.Color.popups.text
+          accent: ctl ? ctl.accentColor : Commons.Color.accent
           onChanged: { var v = toDrop.value; if (ctl) ctl.setToUnit(v) }
         }
       }
