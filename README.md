@@ -72,6 +72,10 @@ The last-used mode, category, chosen units, and dropdown selections are stored
 in this widget's inline entry in `~/.config/omarchy/shell.json` and restored
 after a restart. Free-text calculator inputs are deliberately not saved.
 
+Numeric inputs are read-only to Qt and are edited from physical key events.
+These fields never read the system clipboard, so paste, cut, undo and redo are
+intentionally unavailable in them; navigation, selection and copy still work.
+
 ## Configure
 
 ```sh
@@ -92,6 +96,14 @@ omarchy plugin remove io.github.nico-m-dev.convcalc
 ## Security
 
 ConvCalc runs entirely as QML + JavaScript inside your existing Omarchy shell. It makes no network requests, needs no API keys, and uses no elevated privileges. All state is stored in your local shell configuration.
+
+## Development
+
+Run the read-only numeric-editor regression tests:
+
+```sh
+tests/run
+```
 
 ## License
 

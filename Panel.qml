@@ -264,7 +264,7 @@ Panel {
   function computeTo() {
     var v = Units.parseValue(root.fromText)
     root.toText = isNaN(v)
-      ? "—"
+      ? ""
       : Units.formatValue(Units.convert(root.currentCategory, root.fromUnit, root.toUnit, v))
     root.textsChanged()
   }
@@ -272,7 +272,7 @@ Panel {
   function computeFrom() {
     var v = Units.parseValue(root.toText)
     root.fromText = isNaN(v)
-      ? "—"
+      ? ""
       : Units.formatValue(Units.convert(root.currentCategory, root.toUnit, root.fromUnit, v))
     root.textsChanged()
   }

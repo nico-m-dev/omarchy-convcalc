@@ -2,7 +2,6 @@ import QtQuick
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
-import "keys.js" as KeyFix
 import "units.js" as Units
 
 // Calculator bodies (v1: alcohol dilution, fuel cost). Reads the inputs from
@@ -51,10 +50,10 @@ Item {
   readonly property real tableLeft: Style.space(96)
   readonly property real tableUse: Math.max(Style.space(78), (view.width - view.tableLeft) * 0.55)
 
-  // Pushes the panel's current values back into the editable fields, so a
-  // programmatic change (appliance preset, reset) shows up even after a user
-  // edit has broken the `text` binding. Only assigns when the text differs,
-  // so the initial no-op run keeps the living bindings intact.
+  // Pushes the panel's current values back into the fields for the initial
+  // load and for any late `ctl` injection. User edits now go through
+  // NumericField.onEdited and no longer break the `text` bindings, so the
+  // normal path stays a living binding.
   function syncFields() {
     if (!ctl) return
     if (strengthField.text !== ctl.calcStrength) strengthField.text = ctl.calcStrength
@@ -155,7 +154,7 @@ Item {
           width: parent.width
           spacing: Style.spacing.md
 
-          TextField {
+          NumericField {
             id: strengthField
             width: parent.width - strengthSuffix.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -164,13 +163,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = strengthField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.calcStrength) return
               ctl.calcStrength = t
               ctl.calcFieldEdited()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, strengthField, ctl) }
           }
 
           Text {
@@ -205,7 +203,7 @@ Item {
           width: parent.width
           spacing: Style.spacing.md
 
-          TextField {
+          NumericField {
             id: volumeField
             width: parent.width - volumeDrop.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -214,13 +212,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = volumeField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.calcVolume) return
               ctl.calcVolume = t
               ctl.calcFieldEdited()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, volumeField, ctl) }
           }
 
           UnitDropdown {
@@ -263,7 +260,7 @@ Item {
           width: parent.width
           spacing: Style.spacing.md
 
-          TextField {
+          NumericField {
             id: targetField
             width: parent.width - targetSuffix.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -272,13 +269,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = targetField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.calcTarget) return
               ctl.calcTarget = t
               ctl.calcFieldEdited()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, targetField, ctl) }
           }
 
           Text {
@@ -413,7 +409,7 @@ Item {
           width: parent.width
           spacing: Style.spacing.md
 
-          TextField {
+          NumericField {
             id: distanceField
             width: parent.width - distanceDrop.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -422,13 +418,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = distanceField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.fuelDistance) return
               ctl.fuelDistance = t
               ctl.fuelCompute()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, distanceField, ctl) }
           }
 
           UnitDropdown {
@@ -464,7 +459,7 @@ Item {
           color: view.dimColor
         }
 
-        TextField {
+        NumericField {
           id: consumptionField
           width: parent.width
           height: Style.spacing.controlHeight
@@ -473,13 +468,12 @@ Item {
           foreground: view.textColor
           accent: view.accentColor
           font.family: view.fontFam
-          onTextChanged: {
-            var t = consumptionField.text
+          ctl: view.ctl
+          onEdited: function(t) {
             if (!ctl || t === ctl.fuelConsumption) return
             ctl.fuelConsumption = t
             ctl.fuelCompute()
           }
-          Keys.onPressed: function(event) { KeyFix.handleKey(event, consumptionField, ctl) }
         }
       }
 
@@ -499,7 +493,7 @@ Item {
           color: view.dimColor
         }
 
-        TextField {
+        NumericField {
           id: priceField
           width: parent.width
           height: Style.spacing.controlHeight
@@ -508,13 +502,12 @@ Item {
           foreground: view.textColor
           accent: view.accentColor
           font.family: view.fontFam
-          onTextChanged: {
-            var t = priceField.text
+          ctl: view.ctl
+          onEdited: function(t) {
             if (!ctl || t === ctl.fuelPrice) return
             ctl.fuelPrice = t
             ctl.fuelCompute()
           }
-          Keys.onPressed: function(event) { KeyFix.handleKey(event, priceField, ctl) }
         }
       }
 
@@ -627,7 +620,7 @@ Item {
           width: parent.width
           spacing: Style.spacing.md
 
-          TextField {
+          NumericField {
             id: powerField
             width: parent.width - powerUnitDrop.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -636,13 +629,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = powerField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.elecPower) return
               ctl.elecPower = t
               ctl.elecCompute()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, powerField, ctl) }
           }
 
           UnitDropdown {
@@ -680,7 +672,7 @@ Item {
           width: parent.width
           spacing: Style.spacing.md
 
-          TextField {
+          NumericField {
             id: timeField
             width: parent.width - timeUnitDrop.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -689,13 +681,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = timeField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.elecTime) return
               ctl.elecTime = t
               ctl.elecCompute()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, timeField, ctl) }
           }
 
           UnitDropdown {
@@ -780,7 +771,7 @@ Item {
             onChanged: { var v = currencyDrop.value; if (ctl) ctl.setElecCurrency(v) }
           }
 
-          TextField {
+          NumericField {
             id: elecPriceField
             width: parent.width - currencyDrop.width - parent.spacing
             height: Style.spacing.controlHeight
@@ -789,13 +780,12 @@ Item {
             foreground: view.textColor
             accent: view.accentColor
             font.family: view.fontFam
-            onTextChanged: {
-              var t = elecPriceField.text
+            ctl: view.ctl
+            onEdited: function(t) {
               if (!ctl || t === ctl.elecPrice) return
               ctl.elecPrice = t
               ctl.elecCompute()
             }
-            Keys.onPressed: function(event) { KeyFix.handleKey(event, elecPriceField, ctl) }
           }
         }
       }

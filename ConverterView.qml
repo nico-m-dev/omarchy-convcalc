@@ -3,9 +3,8 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 import "units.js" as Units
-import "keys.js" as KeyFix
 
-// Converter body: From/To rows with editable value fields and unit dropdowns,
+// Converter body: From/To rows with numeric value fields and unit dropdowns,
 // plus the swap button. All state lives on the panel root (`ctl`), so this
 // view only binds and forwards edits.
 Item {
@@ -85,7 +84,7 @@ Item {
         width: parent.width
         spacing: Style.spacing.md
 
-        TextField {
+        NumericField {
           id: fromField
           width: view.valueFieldWidth
           height: Style.spacing.controlHeight
@@ -94,12 +93,8 @@ Item {
           foreground: ctl ? ctl.textColor : Commons.Color.popups.text
           accent: ctl ? ctl.accentColor : Commons.Color.accent
           font.family: Style.font.family
-          onTextChanged: {
-            var t = fromField.text
-            if (!ctl || t === ctl.fromText) return
-            ctl.fromEdited(t)
-          }
-          Keys.onPressed: function(event) { KeyFix.handleKey(event, fromField, ctl) }
+          ctl: view.ctl
+          onEdited: function(t) { if (ctl) ctl.fromEdited(t) }
         }
 
         UnitDropdown {
@@ -165,21 +160,17 @@ Item {
         width: parent.width
         spacing: Style.spacing.md
 
-        TextField {
+        NumericField {
           id: toField
           width: view.valueFieldWidth
           height: Style.spacing.controlHeight
           text: ctl ? ctl.toText : ""
-          placeholderText: "0"
+          placeholderText: "—"
           foreground: ctl ? ctl.textColor : Commons.Color.popups.text
           accent: ctl ? ctl.accentColor : Commons.Color.accent
           font.family: Style.font.family
-          onTextChanged: {
-            var t = toField.text
-            if (!ctl || t === ctl.toText) return
-            ctl.toEdited(t)
-          }
-          Keys.onPressed: function(event) { KeyFix.handleKey(event, toField, ctl) }
+          ctl: view.ctl
+          onEdited: function(t) { if (ctl) ctl.toEdited(t) }
         }
 
         UnitDropdown {

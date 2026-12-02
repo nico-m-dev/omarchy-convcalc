@@ -22,6 +22,14 @@ publishing details.
 The latest release and the `main` branch are supported. Older releases may not
 receive fixes.
 
+## Clipboard
+
+The calculator and converter inputs are read-only to Qt and are edited from
+physical key events. They never read the system clipboard, and paste is
+intentionally unavailable in those fields. This avoids a Qt/Wayland clipboard
+read that has no total byte limit or deadline (QTBUG-149610) while the shell
+and the plugin share one process.
+
 ## Scope
 
 This policy covers The plugin QML, manifest and scripts. Problems in third-party dependencies belong upstream,
